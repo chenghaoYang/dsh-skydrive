@@ -1,0 +1,2097 @@
+/* SkyDrive companion — the sidebar-footer launcher, the pill (shell.overlay),
+ * the agent pointer with its speech bubble, the edge glow and onboarding.
+ *
+ * Neutrals: --dsw-alias-* tokens only. Brand accents come from the brand
+ * tokens (--sky-accent, --sky-ink-*) with token-derived fallbacks so the
+ * companion never renders unstyled. Floating surfaces use border: 0 +
+ * --dsw-elevation-* (never a hairline as well). Hover lives inside
+ * @media (hover: hover). Motion: 180–240ms on cubic-bezier(.2,.8,.2,1).
+ */
+
+.sky-cmp-root {
+  --sky-cmp-accent: var(--sky-accent, var(--dsw-alias-brand-primary));
+  --sky-cmp-accent-soft: var(
+    --sky-accent-soft,
+    color-mix(in srgb, var(--dsw-alias-brand-primary) 16%, transparent)
+  );
+  --sky-cmp-sky-1: var(--sky-ink-1, var(--dsw-alias-brand-primary));
+  --sky-cmp-sky-2: var(
+    --sky-ink-2,
+    color-mix(in oklch, var(--dsw-alias-brand-primary) 55%, var(--dsw-alias-state-error-primary))
+  );
+  --sky-cmp-sky-3: var(
+    --sky-ink-3,
+    color-mix(in oklch, var(--dsw-alias-state-warn-primary) 65%, var(--dsw-alias-state-error-primary))
+  );
+  --sky-cmp-sky: var(
+    --sky-ink-gradient,
+    linear-gradient(135deg, var(--sky-cmp-sky-1) 0%, var(--sky-cmp-sky-2) 55%, var(--sky-cmp-sky-3) 100%)
+  );
+  --sky-cmp-glass: color-mix(in srgb, var(--dsw-alias-bg-layer-3) 86%, transparent);
+  --sky-cmp-blur: blur(28px) saturate(1.7);
+  /* A hairline that reads on any backdrop, plus a faint top highlight: together
+     they give the floating surfaces a machined edge instead of a flat fill. */
+  --sky-cmp-hairline: 0 0 0 0.5px color-mix(in srgb, var(--dsw-alias-label-primary) 16%, transparent);
+  --sky-cmp-sheen: inset 0 0.5px 0 color-mix(in srgb, var(--dsw-alias-label-primary) 14%, transparent);
+  --sky-cmp-float:
+    0 1px 2px color-mix(in srgb, var(--dsw-alias-bg-layer-1) 30%, transparent),
+    var(--dsw-elevation-panel);
+  --sky-cmp-ring: 0 0 0 1.5px var(--sky-cmp-accent), 0 0 0 5px color-mix(in srgb, var(--sky-cmp-accent) 22%, transparent);
+  --sky-cmp-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --sky-cmp-dur: 220ms;
+  /* The pill sits in the window's top band, centred on the window (not on
+     DSH's layout), so it reads as floating above the app rather than part of it. */
+  --sky-cmp-top: 7px;
+  --sky-cmp-pill-h: 36px;
+  /* Speech is the inverse of the surface it floats over: light on dark, dark on light. */
+  --sky-cmp-speech-bg: var(--dsw-alias-label-primary);
+  --sky-cmp-speech-fg: var(--dsw-alias-bg-layer-1);
+  --sky-cmp-window-radius: 10px;
+
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  font-family: var(--dsw-font-family);
+  color: var(--dsw-alias-label-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sky-cmp-root *,
+.sky-cmp-root *::before,
+.sky-cmp-root *::after {
+  box-sizing: border-box;
+}
+
+.sky-cmp-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===========================================================================
+ * Dock + the pill
+ * ======================================================================== */
+
+.sky-cmp-dock {
+  position: fixed;
+  top: var(--sky-cmp-top);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+/* One line, always a composer. It grows with the text: wider first (the
+ * width comes from JS as --sky-cmp-w), then taller, never wider than 440px. */
+.sky-cmp-pill {
+  --sky-cmp-w: 248px;
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: var(--sky-cmp-w);
+  max-width: calc(100vw - 32px);
+  min-height: var(--sky-cmp-pill-h);
+  border: 0;
+  border-radius: calc(var(--sky-cmp-pill-h) / 2);
+  corner-shape: round;
+  background: var(--sky-cmp-glass);
+  -webkit-backdrop-filter: var(--sky-cmp-blur);
+  backdrop-filter: var(--sky-cmp-blur);
+  box-shadow: var(--sky-cmp-sheen), var(--sky-cmp-hairline), var(--sky-cmp-float);
+  color: var(--dsw-alias-label-primary);
+  transition:
+    box-shadow 200ms ease,
+    border-radius var(--sky-cmp-dur) var(--sky-cmp-ease);
+  animation: sky-cmp-pill-in 320ms cubic-bezier(0.22, 1.2, 0.36, 1) backwards;
+}
+
+.sky-cmp-pill[data-multiline='true'] {
+  border-radius: 18px;
+}
+
+/* Keyboard focus is shown on the whole pill, not on the field inside it. */
+.sky-cmp-pill:focus-within {
+  box-shadow: var(--sky-cmp-sheen), var(--sky-cmp-ring), var(--sky-cmp-float);
+}
+
+.sky-cmp-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--sky-cmp-pill-h);
+  padding: 0 4px 0 14px;
+  min-width: 0;
+}
+
+.sky-cmp-row-compose {
+  align-items: flex-end;
+  gap: 4px;
+  margin: 0;
+}
+
+.sky-cmp-emblem {
+  align-self: center;
+  margin: 0 4px 0 -2px;
+}
+.sky-cmp-input {
+  flex: 1;
+  min-width: 0;
+  height: var(--sky-cmp-pill-h);
+  max-height: 96px;
+  margin: 0;
+  padding: 8px 0;
+  border: 0;
+  outline: 0;
+  resize: none;
+  overflow-y: hidden;
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.006em;
+  caret-color: var(--sky-cmp-accent);
+  scrollbar-width: thin;
+}
+
+.sky-cmp-input::placeholder {
+  color: var(--dsw-alias-label-secondary);
+  font-weight: 500;
+  opacity: 1;
+  transition: color 160ms ease;
+}
+
+/* Focus shows on the pill (see :focus-within above), never as a box on the field. */
+.sky-cmp-root .sky-cmp-input:focus,
+.sky-cmp-root .sky-cmp-input:focus-visible {
+  outline: 0;
+}
+
+.sky-cmp-input[readonly] {
+  cursor: default;
+}
+
+/* Off-screen twin of the field's text, used only to measure its width. */
+.sky-cmp-mirror {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  visibility: hidden;
+  white-space: pre;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.006em;
+  pointer-events: none;
+}
+
+.sky-cmp-row-tools {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: var(--sky-cmp-pill-h);
+}
+
+/* Hide: a small badge on the pill's top-left corner, shown on hover / focus. */
+.sky-cmp-close {
+  appearance: none;
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dsw-alias-bg-layer-3);
+  box-shadow: var(--sky-cmp-sheen), var(--sky-cmp-hairline), var(--dsw-elevation-soft, var(--dsw-elevation-panel));
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity 140ms ease,
+    transform 160ms var(--sky-cmp-ease),
+    color 140ms ease;
+}
+
+.sky-cmp-pill:focus-within > .sky-cmp-close,
+.sky-cmp-close:focus-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* What needs the user drops down under the pill: a confirmation, an error,
+ * or the menu. Same glass, its own card. */
+.sky-cmp-panel {
+  pointer-events: auto;
+  width: min(380px, calc(100vw - 32px));
+  border: 0;
+  border-radius: 16px;
+  corner-shape: round;
+  background: var(--sky-cmp-glass);
+  -webkit-backdrop-filter: var(--sky-cmp-blur);
+  backdrop-filter: var(--sky-cmp-blur);
+  box-shadow: var(--sky-cmp-sheen), var(--sky-cmp-hairline), var(--sky-cmp-float);
+  color: var(--dsw-alias-label-primary);
+  overflow: hidden;
+  animation: sky-cmp-drop-in 240ms var(--sky-cmp-ease) both;
+}
+
+.sky-cmp-panel[data-kind='menu'] {
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.sky-cmp-panel[data-kind='error'] > .sky-cmp-row {
+  min-height: 40px;
+}
+
+.sky-cmp-faint {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.sky-cmp-ellipsis {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sky-cmp-spacer {
+  flex: 1;
+}
+
+/* --- Icon buttons -------------------------------------------------------- */
+
+.sky-cmp-icon-btn {
+  appearance: none;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  corner-shape: round;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease,
+    transform 160ms var(--sky-cmp-ease);
+}
+
+.sky-cmp-icon-btn-sm {
+  width: 26px;
+  height: 26px;
+}
+
+/* The menu stays out of the way until the pill is being used. */
+.sky-cmp-menu-btn {
+  opacity: 0;
+}
+
+.sky-cmp-pill:focus-within .sky-cmp-menu-btn,
+.sky-cmp-menu-btn[aria-pressed='true'] {
+  opacity: 1;
+}
+
+.sky-cmp-menu-btn[aria-pressed='true'] {
+  background: var(--dsw-alias-interactive-bg-active);
+  color: var(--dsw-alias-label-primary);
+}
+
+.sky-cmp-send {
+  width: 24px;
+  height: 24px;
+  margin: 0 2px;
+  background: var(--dsw-alias-button-primary-fill);
+  color: var(--dsw-alias-label-primary-foreground);
+  animation: sky-cmp-pop 200ms var(--sky-cmp-ease) both;
+}
+
+.sky-cmp-stop {
+  appearance: none;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 0 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--dsw-alias-label-primary);
+  color: var(--dsw-alias-bg-layer-1);
+  cursor: pointer;
+  animation: sky-cmp-pop 200ms var(--sky-cmp-ease) both;
+  transition:
+    transform 160ms var(--sky-cmp-ease),
+    opacity 160ms ease;
+}
+
+.sky-cmp-stop-glyph {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.sky-cmp-stop:active {
+  transform: scale(0.92);
+}
+
+.sky-cmp-icon-btn:active {
+  transform: scale(0.94);
+}
+
+.sky-cmp-mic[data-active='true'] {
+  background: var(--sky-cmp-accent);
+  color: var(--dsw-alias-label-on-color);
+  box-shadow: 0 0 0 4px var(--sky-cmp-accent-soft);
+}
+
+.sky-cmp-root :focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--sky-cmp-accent) 70%, transparent);
+  outline-offset: 2px;
+}
+
+/* --- Voice level meter ---------------------------------------------------- */
+
+.sky-cmp-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 14px;
+}
+
+/* Three-bar level meter: sine-phased, amplitude clamped to 12%–100%. */
+.sky-cmp-bars i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleY(0.12);
+  transform-origin: center;
+  animation: sky-cmp-bars 960ms cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.sky-cmp-bars i:nth-child(1) { animation-delay: -640ms; }
+.sky-cmp-bars i:nth-child(2) { animation-duration: 820ms; animation-delay: -320ms; }
+.sky-cmp-bars i:nth-child(3) { animation-duration: 1080ms; animation-delay: 0ms; }
+
+/* --- Small text ----------------------------------------------------------- */
+
+.sky-cmp-shimmer {
+  color: transparent;
+  background: linear-gradient(
+      90deg,
+      var(--dsw-alias-label-tertiary) 0%,
+      var(--dsw-alias-label-tertiary) 30%,
+      var(--dsw-alias-label-primary) 45%,
+      var(--dsw-alias-label-tertiary) 60%,
+      var(--dsw-alias-label-tertiary) 100%
+    )
+    0 0 / 250% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: sky-cmp-shimmer 1.9s linear infinite;
+}
+
+.sky-cmp-meta-group {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.sky-cmp-meta {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-tertiary);
+  white-space: nowrap;
+}
+
+.sky-cmp-meta-sep {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin: 0 7px;
+  border-radius: 50%;
+  background: var(--dsw-alias-label-dimmed, var(--dsw-alias-label-tertiary));
+}
+
+/* --- Confirm card -------------------------------------------------------- */
+
+.sky-cmp-confirm {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 12px 12px 16px;
+}
+
+.sky-cmp-confirm-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+}
+
+.sky-cmp-confirm-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dsw-alias-state-warn-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dsw-alias-state-warn-primary) 22%, transparent);
+}
+
+.sky-cmp-confirm-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--dsw-alias-label-primary);
+  white-space: nowrap;
+}
+
+.sky-cmp-risk {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  corner-shape: round;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sky-cmp-risk[data-level='low'] {
+  color: var(--dsw-alias-state-success-primary);
+  background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 14%, transparent);
+}
+
+.sky-cmp-risk[data-level='medium'] {
+  color: var(--dsw-alias-state-warn-primary);
+  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 16%, transparent);
+}
+
+.sky-cmp-risk[data-level='high'] {
+  color: var(--dsw-alias-state-error-primary);
+  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 15%, transparent);
+}
+
+.sky-cmp-ring-count {
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+}
+
+.sky-cmp-ring-count svg {
+  position: absolute;
+  inset: 0;
+}
+
+.sky-cmp-ring-track {
+  fill: none;
+  stroke: var(--dsw-alias-border-l2);
+  stroke-width: 2;
+}
+
+.sky-cmp-ring-progress {
+  fill: none;
+  stroke: var(--sky-cmp-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition:
+    stroke-dashoffset 250ms linear,
+    stroke 200ms ease;
+}
+
+.sky-cmp-ring-count[data-urgent='true'] .sky-cmp-ring-progress {
+  stroke: var(--dsw-alias-state-warn-primary);
+}
+
+.sky-cmp-ring-num {
+  position: relative;
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.sky-cmp-confirm-body {
+  padding: 10px 4px 12px 0;
+}
+
+.sky-cmp-confirm-summary {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-primary);
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sky-cmp-confirm-detail {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Keep the app name and duration readable even for long names. */
+.sky-cmp-confirm-detail[data-consent] {
+  display: block;
+}
+
+.sky-cmp-confirm-detail[data-consent='change'] {
+  white-space: pre-wrap;
+  max-height: 30vh;
+  overflow: auto;
+}
+
+.sky-cmp-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.sky-cmp-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  corner-shape: round;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    transform 160ms var(--sky-cmp-ease),
+    opacity 160ms ease;
+}
+
+.sky-cmp-btn[data-variant='quiet'] {
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-primary);
+}
+
+.sky-cmp-btn[data-variant='primary'] {
+  background: var(--dsw-alias-button-primary-fill);
+  color: var(--dsw-alias-label-primary-foreground);
+}
+
+.sky-cmp-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.sky-cmp-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* --- Grow-downward section (confirm body, result sheet) ------------------- */
+
+.sky-cmp-expand {
+  display: grid;
+  grid-template-rows: 1fr;
+  animation: sky-cmp-expand 240ms var(--sky-cmp-ease) both;
+}
+
+.sky-cmp-expand-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* --- Run detail (inside the menu's recent list) -------------------------- */
+
+.sky-cmp-chevron {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  color: var(--dsw-alias-label-tertiary);
+  transition: transform 200ms var(--sky-cmp-ease);
+}
+
+.sky-cmp-chevron[data-open='true'] {
+  transform: rotate(180deg);
+}
+
+.sky-cmp-sheet {
+  margin: 0 14px;
+  padding: 10px 0 12px;
+  border-top: 0.5px solid var(--dsw-alias-border-l1);
+}
+
+.sky-cmp-sheet-task {
+  margin: 0 0 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.sky-cmp-sheet-note {
+  margin: 0 0 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.sky-cmp-steps {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 188px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.sky-cmp-step {
+  /* The list scrolls: a step keeps its height instead of being squeezed. */
+  flex: none;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.sky-cmp-step-icon {
+  display: inline-grid;
+  place-items: center;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.sky-cmp-step[data-status='executed'] .sky-cmp-step-icon { color: var(--dsw-alias-state-success-primary); }
+.sky-cmp-step[data-status='denied'] .sky-cmp-step-icon { color: var(--dsw-alias-state-warn-primary); }
+.sky-cmp-step[data-status='error'] .sky-cmp-step-icon { color: var(--dsw-alias-state-error-primary); }
+
+.sky-cmp-step-text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--dsw-alias-label-primary);
+}
+
+.sky-cmp-step[data-status='simulated'] .sky-cmp-step-text,
+.sky-cmp-step[data-status='denied'] .sky-cmp-step-text {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.sky-cmp-step-dur {
+  font-size: 12px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+/* Why a failed or refused step did not happen: second line, under the step text. */
+.sky-cmp-step-why {
+  grid-column: 2 / -1;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: -3px 0 4px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-tertiary);
+  overflow-wrap: anywhere;
+}
+
+.sky-cmp-sheet-note[data-tone='error'] {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.sky-cmp-sheet-result {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--dsw-alias-label-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* --- Menu: settings ------------------------------------------------------- */
+
+.sky-cmp-settings {
+  padding: 6px 14px 12px;
+}
+
+.sky-cmp-pace {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.sky-cmp-pace-select {
+  font: inherit;
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-bg-module-platform);
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  padding: 4px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.sky-cmp-settings > .sky-cmp-recent-label {
+  padding-left: 0;
+}
+
+.sky-cmp-seg {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--dsw-alias-bg-module-platform);
+}
+
+.sky-cmp-seg-btn {
+  appearance: none;
+  flex: 1;
+  height: 28px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sky-cmp-seg-btn[aria-pressed='true'],
+.sky-cmp-seg-btn[aria-checked='true'] {
+  color: var(--dsw-alias-label-primary);
+  font-weight: 500;
+  background: var(--dsw-alias-button-elevated-fill, var(--dsw-alias-bg-layer-3));
+  box-shadow: 0 1px 2px rgb(0 0 0 / 12%), inset 0 0 0 0.5px var(--dsw-alias-border-l2);
+}
+
+.sky-cmp-settings-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.sky-cmp-switch-row {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px 0 0;
+  border: 0;
+  border-top: 0.5px solid var(--dsw-alias-border-l1);
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sky-cmp-switch-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sky-cmp-switch-text .sky-cmp-settings-hint {
+  margin-top: 2px;
+}
+
+.sky-cmp-switch {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--dsw-alias-interactive-bg-active);
+  transition: background 160ms ease;
+}
+
+.sky-cmp-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--dsw-alias-label-on-color);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
+  transition: transform 180ms var(--sky-cmp-ease);
+}
+
+.sky-cmp-switch[data-on='true'] {
+  background: var(--sky-cmp-accent, var(--dsw-alias-brand-primary));
+}
+
+.sky-cmp-switch[data-on='true']::after {
+  transform: translateX(12px);
+}
+
+/* --- Menu: recent runs ---------------------------------------------------- */
+
+.sky-cmp-recent {
+  margin: 0 6px;
+  padding: 2px 0 6px;
+  border-top: 0.5px solid var(--dsw-alias-border-l1);
+}
+
+.sky-cmp-recent-label {
+  padding: 8px 8px 4px;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.sky-cmp-recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: min(360px, calc(100dvh - 120px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sky-cmp-recent-item {
+  margin: 0;
+  padding: 0;
+}
+
+.sky-cmp-recent-item .sky-cmp-sheet {
+  margin: 0 8px 6px 24px;
+  padding-top: 8px;
+}
+
+.sky-cmp-recent-btn {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 10px;
+  corner-shape: round;
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sky-cmp-recent-item[data-open='true'] > .sky-cmp-recent-btn {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.sky-cmp-recent-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dsw-alias-label-tertiary);
+}
+
+.sky-cmp-recent-dot[data-status='done'] { background: var(--dsw-alias-state-success-primary); }
+.sky-cmp-recent-dot[data-status='error'] { background: var(--dsw-alias-state-error-primary); }
+.sky-cmp-recent-dot[data-status='incomplete'] { background: var(--dsw-alias-state-warn-primary); }
+.sky-cmp-recent-dot[data-status='stopped'] { background: var(--dsw-alias-state-idle-primary, var(--dsw-alias-label-tertiary)); }
+
+.sky-cmp-recent-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (hover: hover) {
+  .sky-cmp-recent-btn:hover {
+    background: var(--dsw-alias-interactive-bg-hover);
+  }
+}
+
+.sky-cmp-sheet-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  overflow-wrap: anywhere;
+}
+
+/* --- Error --------------------------------------------------------------- */
+
+.sky-cmp-row-error {
+  gap: 8px;
+  padding: 0 8px 0 16px;
+}
+
+.sky-cmp-err-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dsw-alias-state-error-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dsw-alias-state-error-primary) 20%, transparent);
+}
+
+.sky-cmp-err-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13.5px;
+  line-height: 20px;
+}
+
+.sky-cmp-text-btn {
+  appearance: none;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.sky-cmp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ===========================================================================
+ * Status chip (under the pill, only when there is something to say)
+ * ======================================================================== */
+
+.sky-cmp-chip {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: min(360px, calc(100vw - 32px));
+  height: 22px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 999px;
+  corner-shape: round;
+  background: var(--sky-cmp-glass);
+  -webkit-backdrop-filter: var(--sky-cmp-blur);
+  backdrop-filter: var(--sky-cmp-blur);
+  box-shadow: var(--sky-cmp-sheen), var(--sky-cmp-hairline), var(--dsw-elevation-soft, var(--dsw-elevation-panel));
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: default;
+  animation: sky-cmp-drop-in 200ms var(--sky-cmp-ease) both;
+}
+
+.sky-cmp-chip > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sky-cmp-chip-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dsw-alias-state-warn-primary);
+}
+
+.sky-cmp-chip[data-kind='noKey'] .sky-cmp-chip-dot {
+  background: var(--dsw-alias-state-error-primary);
+}
+
+.sky-cmp-chip[data-kind='bridgePaused'] .sky-cmp-chip-dot {
+  background: var(--dsw-alias-state-idle-primary, var(--dsw-alias-label-tertiary));
+}
+
+/* ===========================================================================
+ * Entry points: the sidebar-footer launcher, and the overlay's own fallback
+ * for when the sidebar (and so the launcher) is not on screen.
+ * ======================================================================== */
+
+.sky-launcher-wrap {
+  display: inline-flex;
+}
+
+.sky-launcher {
+  appearance: none;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  corner-shape: round;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sky-launcher[data-open='true'],
+.sky-launcher[data-busy='true'] {
+  color: var(--sky-accent, var(--dsw-alias-brand-primary));
+}
+
+.sky-launcher[data-open='true'] {
+  background: color-mix(in srgb, var(--sky-accent, var(--dsw-alias-brand-primary)) 14%, transparent);
+}
+
+.sky-launcher[data-open='true'] .sky-brand-orb-ring {
+  opacity: 1;
+}
+
+.sky-launcher:active {
+  transform: scale(0.92);
+}
+
+.sky-launcher:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--sky-accent, var(--dsw-alias-brand-primary)) 70%, transparent);
+  outline-offset: 2px;
+}
+
+.sky-launcher-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dsw-alias-state-warn-primary);
+  box-shadow: 0 0 0 1.5px var(--dsw-alias-bg-layer-1);
+}
+
+.sky-cmp-entry {
+  appearance: none;
+  position: fixed;
+  top: calc(var(--sky-cmp-top) + 4px);
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  corner-shape: round;
+  pointer-events: auto;
+  background: var(--sky-cmp-glass);
+  -webkit-backdrop-filter: var(--sky-cmp-blur);
+  backdrop-filter: var(--sky-cmp-blur);
+  box-shadow: var(--sky-cmp-sheen), var(--sky-cmp-hairline), var(--dsw-elevation-soft, var(--dsw-elevation-panel));
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  transform: translateX(-50%);
+  animation: sky-cmp-fade-in 200ms ease both;
+  transition: transform 200ms var(--sky-cmp-ease);
+}
+
+.sky-cmp-entry:active {
+  transform: translateX(-50%) scale(0.92);
+}
+
+/* ===========================================================================
+ * Agent pointer, trail, focus ring, and what it says
+ * ======================================================================== */
+
+/* The wrapper stays while there is a bubble to show; the glyph itself is only
+ * there while a run is live. */
+.sky-cmp-pointer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+  transition:
+    opacity 200ms ease,
+    visibility 0s linear 200ms;
+}
+
+.sky-cmp-pointer[data-visible='true'] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 200ms ease,
+    visibility 0s;
+}
+
+/* After the run the answer may settle to a new resting place: ease it there.
+ * (During a run the glide is driven frame by frame, so no transition.) */
+.sky-cmp-pointer[data-visible='true'][data-active='false'] {
+  transition:
+    opacity 200ms ease,
+    visibility 0s,
+    transform 240ms var(--sky-cmp-ease);
+}
+
+.sky-cmp-pointer-press {
+  transition: opacity 220ms ease;
+}
+
+.sky-cmp-pointer[data-active='false'] > .sky-cmp-pointer-press {
+  opacity: 0;
+}
+
+/* Tag + bubble ride beside the tip: right-below by default, mirrored near the
+ * right edge, and centred under the pointer while it rests at home. */
+.sky-cmp-notes {
+  position: absolute;
+  left: 15px;
+  top: 21px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 24px));
+}
+
+.sky-cmp-pointer[data-flip='true'] > .sky-cmp-notes {
+  left: auto;
+  right: 8px;
+  align-items: flex-end;
+}
+
+.sky-cmp-pointer[data-home='true'] > .sky-cmp-notes {
+  left: 0;
+  top: 26px;
+  align-items: center;
+  transform: translateX(-50%);
+}
+
+.sky-cmp-pointer[data-home='true'][data-active='false'] > .sky-cmp-notes {
+  top: 0;
+}
+
+.sky-cmp-tag {
+  display: inline-block;
+  max-width: 100%;
+  height: 22px;
+  padding: 0 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  corner-shape: round;
+  background: var(--sky-cmp-glass);
+  -webkit-backdrop-filter: var(--sky-cmp-blur);
+  backdrop-filter: var(--sky-cmp-blur);
+  box-shadow: var(--sky-cmp-sheen), var(--sky-cmp-hairline), var(--dsw-elevation-soft, var(--dsw-elevation-panel));
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  animation: sky-cmp-fade-in 200ms ease both;
+}
+
+.sky-cmp-tag[data-busy='true'] {
+  color: transparent;
+  background:
+    linear-gradient(
+        90deg,
+        var(--dsw-alias-label-tertiary) 0%,
+        var(--dsw-alias-label-tertiary) 30%,
+        var(--dsw-alias-label-primary) 45%,
+        var(--dsw-alias-label-tertiary) 60%,
+        var(--dsw-alias-label-tertiary) 100%
+      )
+      0 0 / 250% 100% no-repeat text,
+    var(--sky-cmp-glass);
+  -webkit-background-clip: text, border-box;
+  animation:
+    sky-cmp-fade-in 200ms ease both,
+    sky-cmp-shimmer 1.9s linear infinite;
+}
+
+/* Speech: a light bubble, the answer in plain words. One line reads as a pill;
+ * longer text wraps into a soft card. */
+.sky-cmp-speech {
+  pointer-events: auto;
+  position: relative;
+  max-width: 100%;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 17px;
+  corner-shape: round;
+  background: var(--sky-cmp-speech-bg);
+  box-shadow: var(--sky-cmp-float);
+  color: var(--sky-cmp-speech-fg);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 22px;
+  letter-spacing: -0.008em;
+  transform-origin: 0 0;
+  animation: sky-cmp-speech-in 280ms cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+
+/* Long answers scroll inside the bubble instead of being cut off. */
+.sky-cmp-speech-text {
+  display: block;
+  max-height: min(44vh, 300px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+
+.sky-cmp-speech-rest {
+  visibility: hidden;
+}
+
+/* The caret while typing: a small round dot, the bubble's own ink. */
+.sky-cmp-speech-caret {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin: 0 -9px 0 4px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: baseline;
+  animation: sky-cmp-dot-pulse 900ms ease-in-out infinite;
+}
+
+.sky-cmp-speech-qualifier {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 16px;
+  opacity: 0.6;
+}
+
+.sky-cmp-speech-close {
+  appearance: none;
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dsw-alias-bg-layer-3);
+  box-shadow: var(--sky-cmp-sheen), var(--sky-cmp-hairline), var(--dsw-elevation-soft, var(--dsw-elevation-panel));
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity 140ms ease,
+    transform 160ms var(--sky-cmp-ease);
+}
+
+.sky-cmp-speech-close:focus-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.sky-cmp-pointer-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky-cmp-trail {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.sky-cmp-trail-path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 240ms ease-out;
+}
+
+.sky-cmp-trail-stop-a {
+  stop-color: var(--sky-cmp-sky-1);
+  stop-opacity: 0;
+}
+
+.sky-cmp-trail-stop-b {
+  stop-color: var(--sky-cmp-sky-3);
+  stop-opacity: 0.55;
+}
+
+.sky-cmp-pointer-press,
+.sky-cmp-pointer-lean {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  transform-origin: 0 0;
+}
+
+.sky-cmp-pointer-press[data-pulse='true'] {
+  animation: sky-cmp-press 380ms var(--sky-cmp-ease);
+}
+
+/* The brand glyph draws its own fill, outline and contact shadow; the
+ * companion only adds a soft blue glow around it. */
+.sky-cmp-pointer-lean {
+  filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--sky-cmp-sky-2) 36%, transparent));
+}
+
+.sky-cmp-pointer-glyph {
+  display: block;
+  overflow: visible;
+}
+
+.sky-cmp-marks {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky-cmp-mark-ring {
+  position: absolute;
+  border-radius: 9px;
+  box-shadow: var(--sky-cmp-ring);
+}
+
+.sky-cmp-mark {
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 3px;
+  border: 0;
+  border-radius: 14px;
+  color: var(--sky-cmp-speech-fg);
+  background: var(--sky-cmp-speech-bg);
+  box-shadow: var(--sky-cmp-float);
+  cursor: pointer;
+  font: 500 12px/18px var(--dsw-font-family);
+}
+
+.sky-cmp-mark-index {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--sky-cmp-accent);
+  color: var(--dsw-alias-label-on-color);
+  font-weight: 650;
+}
+
+.sky-cmp-mark-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-right: 6px;
+}
+
+.sky-cmp-mark > svg {
+  display: none;
+}
+
+@media (hover: hover) {
+  .sky-cmp-mark:hover > .sky-cmp-mark-index {
+    color: transparent;
+  }
+
+  .sky-cmp-mark:hover > svg {
+    position: absolute;
+    left: 7.5px;
+    display: block;
+    color: var(--dsw-alias-label-on-color);
+  }
+}
+
+.sky-cmp-focus-ring {
+  position: absolute;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1.5px var(--sky-cmp-accent),
+    0 0 0 5px color-mix(in srgb, var(--sky-cmp-accent) 16%, transparent),
+    0 0 26px color-mix(in srgb, var(--sky-cmp-sky-2) 28%, transparent);
+  animation: sky-cmp-ring-in 260ms var(--sky-cmp-ease) both;
+}
+
+.sky-cmp-focus-ring[data-pulse='true'] {
+  animation: sky-cmp-ring-press 460ms var(--sky-cmp-ease) both;
+}
+
+/* ===========================================================================
+ * Drive-mode "in control" edge glow
+ * ======================================================================== */
+
+.sky-cmp-edge {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.sky-cmp-edge[data-active='true'] {
+  opacity: 1;
+}
+
+.sky-cmp-edge-line,
+.sky-cmp-edge-haze {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--sky-cmp-window-radius);
+}
+
+.sky-cmp-edge-line {
+  padding: 2px;
+  background: conic-gradient(
+    from 200deg,
+    var(--sky-cmp-sky-1),
+    var(--sky-cmp-sky-2),
+    var(--sky-cmp-sky-3),
+    var(--sky-cmp-sky-2),
+    var(--sky-cmp-sky-1)
+  );
+  -webkit-mask:
+    linear-gradient(currentColor 0 0) content-box,
+    linear-gradient(currentColor 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(currentColor 0 0) content-box exclude,
+    linear-gradient(currentColor 0 0);
+  opacity: 0.6;
+}
+
+.sky-cmp-edge-haze {
+  box-shadow:
+    inset 0 0 28px 2px color-mix(in srgb, var(--sky-cmp-sky-2) 22%, transparent),
+    inset 0 0 6px 1px color-mix(in srgb, var(--sky-cmp-sky-1) 26%, transparent);
+  opacity: 0.8;
+}
+
+.sky-cmp-edge[data-active='true'] .sky-cmp-edge-line,
+.sky-cmp-edge[data-active='true'] .sky-cmp-edge-haze {
+  animation: sky-cmp-breathe 3.6s ease-in-out infinite alternate;
+}
+
+/* ===========================================================================
+ * First-run onboarding
+ * ======================================================================== */
+
+.sky-cmp-onb-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  pointer-events: auto;
+  background: var(--dsw-alias-bg-mask-2);
+  animation: sky-cmp-fade-in 200ms ease both;
+}
+
+.sky-cmp-onb {
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  border: 0;
+  border-radius: 20px;
+  corner-shape: round;
+  background: var(--dsw-alias-bg-layer-2);
+  box-shadow: var(--dsw-elevation-prominent, var(--dsw-elevation-panel));
+  color: var(--dsw-alias-label-primary);
+  animation: sky-cmp-onb-in 300ms var(--sky-cmp-ease) both;
+}
+
+.sky-cmp-onb-art {
+  position: relative;
+  aspect-ratio: 440 / 168;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 95% at 80% 118%, color-mix(in srgb, var(--sky-cmp-sky-3) 85%, transparent) 0%, transparent 62%),
+    var(--sky-cmp-sky);
+  color: var(--dsw-alias-label-on-color);
+}
+
+.sky-cmp-onb-svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sky-cmp-onb-star {
+  animation: sky-cmp-twinkle 3.2s ease-in-out infinite;
+}
+
+.sky-cmp-onb-ink {
+  fill: var(--sky-cmp-sky-2);
+}
+
+.sky-cmp-onb-float {
+  animation: sky-cmp-float 3s ease-in-out infinite alternate;
+}
+
+.sky-cmp-onb-pointer {
+  color: var(--dsw-alias-label-on-color);
+  overflow: visible;
+}
+
+.sky-cmp-onb-close {
+  appearance: none;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--dsw-alias-label-on-color) 18%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--dsw-alias-label-on-color);
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.sky-cmp-onb-body {
+  padding: 18px 22px 20px;
+}
+
+.sky-cmp-onb-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.sky-cmp-onb-text {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.sky-cmp-onb-label {
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.sky-cmp-onb-examples {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sky-cmp-onb-example {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--dsw-alias-card-fill);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.sky-cmp-onb-example > svg {
+  flex: none;
+  color: var(--dsw-alias-label-tertiary);
+  transition:
+    transform 200ms var(--sky-cmp-ease),
+    color 160ms ease;
+}
+
+.sky-cmp-onb-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.sky-cmp-onb-hint {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.sky-cmp-kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--dsw-alias-interactive-bg-hover);
+  box-shadow: inset 0 -0.5px 0 var(--dsw-alias-border-l2);
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* ===========================================================================
+ * Hover (pointer devices only)
+ * ======================================================================== */
+
+@media (hover: hover) {
+  .sky-cmp-icon-btn:hover:not([data-active='true']):not(.sky-cmp-send) {
+    background: var(--dsw-alias-interactive-bg-hover);
+    color: var(--dsw-alias-label-primary);
+  }
+
+  .sky-cmp-btn[data-variant='quiet']:hover:not(:disabled) {
+    background: var(--dsw-alias-interactive-bg-active);
+  }
+  .sky-cmp-btn[data-variant='primary']:hover:not(:disabled) {
+    background: var(--dsw-alias-button-primary-hover);
+  }
+
+  .sky-cmp-text-btn:hover {
+    background: var(--dsw-alias-interactive-bg-active);
+  }
+  .sky-cmp-send:hover {
+    background: var(--dsw-alias-button-primary-hover);
+  }
+  .sky-cmp-stop:hover {
+    opacity: 0.86;
+  }
+  .sky-cmp-pill:hover > .sky-cmp-close,
+  .sky-cmp-speech:hover > .sky-cmp-speech-close {
+    opacity: 1;
+    transform: none;
+  }
+  .sky-cmp-pill:hover .sky-cmp-menu-btn {
+    opacity: 1;
+  }
+  .sky-cmp-close:hover,
+  .sky-cmp-speech-close:hover {
+    color: var(--dsw-alias-label-primary);
+  }
+  .sky-launcher:hover {
+    background: var(--dsw-alias-interactive-bg-hover);
+  }
+  .sky-launcher:hover {
+    color: var(--dsw-alias-label-primary);
+  }
+  .sky-launcher[data-open='true']:hover,
+  .sky-launcher[data-busy='true']:hover {
+    color: var(--sky-accent, var(--dsw-alias-brand-primary));
+  }
+  .sky-launcher[data-open='true']:hover {
+    background: color-mix(in srgb, var(--sky-accent, var(--dsw-alias-brand-primary)) 20%, transparent);
+  }
+  .sky-cmp-entry:hover {
+    color: var(--dsw-alias-label-primary);
+    transform: translateX(-50%) scale(1.06);
+  }
+
+  .sky-cmp-onb-close:hover {
+    background: color-mix(in srgb, var(--dsw-alias-label-on-color) 28%, transparent);
+  }
+  .sky-cmp-onb-example:hover {
+    background: var(--dsw-alias-card-fill-hover);
+  }
+  .sky-cmp-onb-example:hover > svg {
+    transform: translateX(2px);
+    color: var(--sky-cmp-accent);
+  }
+
+}
+
+/* ===========================================================================
+ * Keyframes
+ * ======================================================================== */
+
+@keyframes sky-cmp-pill-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sky-cmp-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sky-cmp-speech-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sky-cmp-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+
+@keyframes sky-cmp-bars {
+  0%,
+  100% {
+    transform: scaleY(0.12);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes sky-cmp-expand {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  to {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+@keyframes sky-cmp-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sky-cmp-ring-in {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sky-cmp-ring-press {
+  0% {
+    transform: none;
+  }
+  35% {
+    transform: scale(0.965);
+    box-shadow:
+      0 0 0 1.5px var(--sky-cmp-accent),
+      0 0 0 8px color-mix(in srgb, var(--sky-cmp-accent) 22%, transparent),
+      0 0 30px color-mix(in srgb, var(--sky-cmp-sky-2) 40%, transparent);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes sky-cmp-press {
+  0% {
+    transform: none;
+  }
+  40% {
+    transform: scale(0.84);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes sky-cmp-breathe {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+
+@keyframes sky-cmp-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sky-cmp-onb-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sky-cmp-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes sky-cmp-float {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-2px, -3px);
+  }
+}
+
+@keyframes sky-cmp-dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* ===========================================================================
+ * Reduced motion: no gliding (handled in JS), no shimmer, no breathing.
+ * ======================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-cmp-root *,
+  .sky-cmp-root *::before,
+  .sky-cmp-root *::after,
+  .sky-launcher {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+  .sky-cmp-shimmer,
+  .sky-cmp-tag[data-busy='true'] {
+    animation: none !important;
+    background: var(--sky-cmp-glass);
+    color: var(--dsw-alias-label-secondary);
+  }
+  .sky-cmp-speech-caret {
+    animation: none !important;
+  }
+
+  .sky-cmp-bars i {
+    animation: none !important;
+    transform: scaleY(0.6);
+  }
+  .sky-cmp-trail-path {
+    display: none;
+  }
+  .sky-cmp-edge[data-active='true'] .sky-cmp-edge-line,
+  .sky-cmp-edge[data-active='true'] .sky-cmp-edge-haze,
+  .sky-cmp-onb-star,
+  .sky-cmp-onb-float {
+    animation: none !important;
+  }
+
+}
+
+
+.sky-cmp-models {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--dsw-alias-border-l1);
+}
+.sky-cmp-models dl {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: baseline;
+  gap: 8px 16px;
+  margin: 10px 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.sky-cmp-models dt { color: var(--dsw-alias-label-secondary); }
+.sky-cmp-models dd {
+  margin: 0;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.sky-model-heading,
+.sky-model-form header,
+.sky-model-form footer,
+.sky-model-permission {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.sky-model-heading { justify-content: space-between; font-size: 13px; font-weight: 500; }
+.sky-model-heading button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--dsw-alias-brand-text);
+  padding: 4px;
+  font: inherit;
+}
+.sky-model-form { padding: 16px; font-size: 13px; }
+.sky-model-form header { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+.sky-model-field { display: grid; gap: 5px; margin-top: 12px; color: var(--dsw-alias-label-secondary); }
+.sky-model-field input, .sky-model-field select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: 8px;
+  height: 32px;
+  padding: 0 9px;
+  background: var(--dsw-alias-bg-module-platform);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  user-select: text;
+}
+.sky-model-field :focus-visible { outline: 2px solid var(--sky-accent); outline-offset: 1px; }
+.sky-model-permission { margin-top: 12px; line-height: 18px; }
+.sky-model-permission input { margin: 0; accent-color: var(--sky-accent); }
+.sky-model-form footer { margin-top: 16px; justify-content: flex-end; }
+.sky-model-form [role='alert'] { color: var(--dsw-alias-state-error-primary); margin: 10px 0 0; }
+@media (hover: hover) {
+  .sky-model-heading button:hover { text-decoration: underline; }
+}

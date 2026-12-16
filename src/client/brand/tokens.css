@@ -1,0 +1,159 @@
+/*
+ * SkyDrive brand tokens.
+ *
+ * This file is the only place in the client where literal colours are allowed.
+ * Neutral surfaces, text and borders always come from DSH `--dsw-alias-*` tokens;
+ * the sky palette below is the SkyDrive accent and is used sparingly
+ * (the mark, the agent pointer, the "in control" edge glow, onboarding).
+ */
+:root {
+  --sky-ink-1: #182aa8; /* deep cobalt: the sky overhead */
+  --sky-ink-2: #2265ed; /* azure: open sky */
+  --sky-ink-3: #39cefb; /* ice blue: the horizon */
+  --sky-ink-gradient: linear-gradient(
+    158deg,
+    var(--sky-ink-1) 0%,
+    var(--sky-ink-2) 56%,
+    var(--sky-ink-3) 100%
+  );
+
+  /* Focus / active accent: >= 4:1 against white and >= 3:1 against DSH dark surfaces. */
+  --sky-accent: #2b74f5;
+  --sky-accent-soft: color-mix(in srgb, var(--sky-accent) 26%, transparent);
+
+  /* Glyph colour on top of the sky gradient, and the agent pointer casing. */
+  --sky-on-sky: #ffffff;
+  --sky-pointer-outline: #ffffff;
+  --sky-pointer-shadow: rgb(4 16 51 / 45%);
+}
+
+/* ---------------------------------------------------------------- mark */
+
+.sky-brand-mark {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+
+/* working: a soft sheen sweeps the tile while the pointer hovers along its arc */
+.sky-brand-mark[data-state='working'] .sky-brand-sheen {
+  animation: sky-brand-sheen 2.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+.sky-brand-mark[data-state='working'] .sky-brand-glyph {
+  animation: sky-brand-glide 2.6s ease-in-out infinite;
+}
+
+/* thinking: the trail breathes */
+.sky-brand-mark[data-state='thinking'] .sky-brand-trail {
+  animation: sky-brand-breathe 1.6s ease-in-out infinite;
+}
+
+/* listening: the whole tile pulses gently */
+.sky-brand-mark[data-state='listening'] {
+  animation: sky-brand-pulse 1.4s ease-in-out infinite;
+}
+
+/* waiting for the user / paused: the trail dims, nothing moves */
+.sky-brand-mark[data-state='waiting'] .sky-brand-trail,
+.sky-brand-mark[data-state='paused'] .sky-brand-trail {
+  opacity: 0.45;
+}
+
+/* error: desaturate instead of shouting */
+.sky-brand-mark[data-state='error'] {
+  filter: saturate(0.18) brightness(0.96);
+}
+
+@keyframes sky-brand-sheen {
+  0% {
+    transform: translateX(0);
+  }
+  62%,
+  100% {
+    transform: translateX(46px);
+  }
+}
+
+@keyframes sky-brand-glide {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(0.6px, 0.5px);
+  }
+}
+
+@keyframes sky-brand-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes sky-brand-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.94);
+  }
+}
+
+/* ----------------------------------------------------------------- orb */
+
+.sky-brand-orb {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+.sky-brand-orb-ring {
+  opacity: 0.55;
+  transition: opacity 200ms ease;
+}
+
+.sky-brand-orb-arc {
+  opacity: 0;
+  transform-origin: 12px 12px;
+  transition: opacity 200ms ease;
+}
+
+.sky-brand-orb[data-busy='true'] .sky-brand-orb-ring {
+  opacity: 0.25;
+}
+
+.sky-brand-orb[data-busy='true'] .sky-brand-orb-arc {
+  opacity: 1;
+  animation: sky-brand-orbit 1.1s linear infinite;
+}
+
+@keyframes sky-brand-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ------------------------------------------------------------- pointer */
+
+.sky-brand-pointer {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1.2px var(--sky-pointer-shadow));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-brand-mark,
+  .sky-brand-mark *,
+  .sky-brand-orb * {
+    animation: none !important;
+  }
+  .sky-brand-sheen {
+    display: none;
+  }
+}

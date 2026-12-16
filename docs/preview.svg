@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none">
+  <defs>
+    <linearGradient id="pv-bg" x1="0" y1="0" x2="640" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0D0F14"/><stop offset="1" stop-color="#11131A"/></linearGradient>
+    <radialGradient id="pv-sky" cx="520" cy="320" r="360" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8FD3FF" stop-opacity=".16"/><stop offset=".45" stop-color="#2A6BFF" stop-opacity=".12"/><stop offset="1" stop-color="#0A2E9E" stop-opacity="0"/></radialGradient>
+    <clipPath id="pv-win-clip"><rect x="24" y="16" width="592" height="268" rx="12"/></clipPath>
+    <filter id="pv-win-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity=".45"/></filter>
+    <filter id="pv-pill-shadow" x="-20%" y="-60%" width="140%" height="260%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity=".5"/></filter>
+    <filter id="pv-tag-shadow" x="-30%" y="-60%" width="160%" height="260%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity=".45"/></filter>
+    <filter id="pv-ptr-shadow" x="-6" y="-6" width="36" height="36" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#041033" flood-opacity=".5"/></filter>
+    <filter id="pv-soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3"/></filter>
+    <linearGradient id="pv-edge" x1="24" y1="16" x2="616" y2="284" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0A2E9E"/><stop offset=".5" stop-color="#2A6BFF"/><stop offset="1" stop-color="#8FD3FF"/></linearGradient>
+    <linearGradient id="pv-glide" x1="320" y1="88" x2="166" y2="86" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2A6BFF" stop-opacity="0"/><stop offset=".6" stop-color="#2A6BFF" stop-opacity=".8"/><stop offset="1" stop-color="#8FD3FF"/></linearGradient>
+    <linearGradient id="pv-ptr-fill" x1="0" y1="0" x2="5.2" y2="13" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0A2E9E"/><stop offset="1" stop-color="#2A6BFF"/></linearGradient>
+    <linearGradient id="pv-ptr-trail" x1="9.1" y1="14.07" x2="17.62" y2="18.81" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2A6BFF"/><stop offset=".55" stop-color="#8FD3FF" stop-opacity=".8"/><stop offset="1" stop-color="#8FD3FF" stop-opacity="0"/></linearGradient>
+  </defs>
+
+  <!-- backdrop -->
+  <rect width="640" height="300" fill="url(#pv-bg)"/>
+  <rect width="640" height="300" fill="url(#pv-sky)"/>
+
+  <!-- DSH window -->
+  <g filter="url(#pv-win-shadow)"><rect x="24" y="16" width="592" height="268" rx="12" fill="#16171B"/></g>
+  <g clip-path="url(#pv-win-clip)">
+    <!-- sidebar -->
+    <rect x="24" y="16" width="156" height="268" fill="#212226"/>
+    <rect x="180" y="16" width=".5" height="268" fill="#FFFFFF" fill-opacity=".06"/>
+    <circle cx="40" cy="31" r="4.2" fill="#3A3B41"/>
+    <circle cx="53" cy="31" r="4.2" fill="#3A3B41"/>
+    <circle cx="66" cy="31" r="4.2" fill="#3A3B41"/>
+    <rect x="38" y="47" width="58" height="8" rx="4" fill="#3C3D43"/>
+    <!-- "New session" button (the pointer's target) -->
+    <rect x="34" y="64" width="136" height="22" rx="7" fill="#2E2F35"/>
+    <rect x="34.25" y="64.25" width="135.5" height="21.5" rx="6.75" stroke="#FFFFFF" stroke-opacity=".08" stroke-width=".5"/>
+    <circle cx="88" cy="75" r="3.6" stroke="#B9BAC2" stroke-width="1.1"/>
+    <path d="M88 73.2v3.6M86.2 75h3.6" stroke="#B9BAC2" stroke-width="1.1" stroke-linecap="round"/>
+    <rect x="95" y="72" width="26" height="6" rx="3" fill="#B9BAC2"/>
+    <!-- nav -->
+    <rect x="39.6" y="99.6" width="8.8" height="8.8" rx="2.4" stroke="#8C8D95" stroke-width="1.1"/>
+    <rect x="55" y="101" width="34" height="6" rx="3" fill="#6A6B73"/>
+    <rect x="39.6" y="117.6" width="8.8" height="8.8" rx="2.4" stroke="#8C8D95" stroke-width="1.1"/>
+    <rect x="55" y="119" width="46" height="6" rx="3" fill="#6A6B73"/>
+    <!-- sessions -->
+    <rect x="38" y="146" width="30" height="5" rx="2.5" fill="#4A4B52"/>
+    <path d="M39.5 160.5h3.2l1.3 1.4h4.4v5.6h-8.9z" stroke="#7B7C84" stroke-width="1" stroke-linejoin="round"/>
+    <rect x="55" y="162" width="70" height="5" rx="2.5" fill="#55565D"/>
+    <rect x="31" y="173" width="142" height="16" rx="5" fill="#2A2B30"/>
+    <path d="M39.5 177.5h3.2l1.3 1.4h4.4v5.6h-8.9z" stroke="#7B7C84" stroke-width="1" stroke-linejoin="round"/>
+    <rect x="55" y="179" width="54" height="5" rx="2.5" fill="#8A8B93"/>
+    <path d="M39.5 194.5h3.2l1.3 1.4h4.4v5.6h-8.9z" stroke="#7B7C84" stroke-width="1" stroke-linejoin="round"/>
+    <rect x="55" y="196" width="88" height="5" rx="2.5" fill="#55565D"/>
+    <path d="M39.5 211.5h3.2l1.3 1.4h4.4v5.6h-8.9z" stroke="#7B7C84" stroke-width="1" stroke-linejoin="round"/>
+    <rect x="55" y="213" width="62" height="5" rx="2.5" fill="#55565D"/>
+    <!-- sidebar footer: action row (SkyDrive button) + account row -->
+    <rect x="34" y="232" width="136" height=".5" fill="#FFFFFF" fill-opacity=".07"/>
+    <circle cx="46" cy="248" r="15" stroke="#2B74F5" stroke-opacity=".35" stroke-width="4" filter="url(#pv-soft)"/>
+    <circle cx="46" cy="248" r="12" fill="#2B74F5" fill-opacity=".16"/>
+    <circle cx="46" cy="248" r="7.7" stroke="#2B74F5" stroke-opacity=".45" stroke-width="1.25"/>
+    <path d="M46 240.3a7.7 7.7 0 0 1 7.2 5" stroke="#8FD3FF" stroke-width="1.4" stroke-linecap="round"/>
+    <g transform="translate(46.2 248.1) scale(.6) translate(-12 -12)"><path d="M4.1 11.3 18.8 4.4Q20.3 3.8 19.8 5.4L13.7 19.8Q13.1 21 12.5 19.7L10.1 14.4 16.7 7.4 9.2 13.1 4.2 12.5Q2.8 12.2 4.1 11.3Z" fill="#E2F4FF"/></g>
+    <circle cx="74" cy="248" r="6.5" stroke="#7B7C84" stroke-width="1.1"/>
+    <path d="M74 245.2v3.4M74 251v.2" stroke="#7B7C84" stroke-width="1.1" stroke-linecap="round"/>
+    <circle cx="44" cy="271" r="7" fill="#45464E"/>
+    <rect x="57" y="268" width="52" height="6" rx="3" fill="#8A8B93"/>
+
+    <!-- conversation -->
+    <rect x="590" y="26" width="11" height="9" rx="2.2" stroke="#7B7C84" stroke-width="1"/>
+    <path d="M597 26.5v8" stroke="#7B7C84" stroke-width="1"/>
+    <rect x="468" y="98" width="128" height="22" rx="11" fill="#2B2C32"/>
+    <rect x="480" y="106" width="100" height="6" rx="3" fill="#8A8B93"/>
+    <rect x="372" y="138" width="210" height="6" rx="3" fill="#55565D"/>
+    <rect x="372" y="152" width="176" height="6" rx="3" fill="#55565D"/>
+    <rect x="372" y="166" width="196" height="6" rx="3" fill="#4A4B52"/>
+    <!-- DSH's own composer (neutral) -->
+    <rect x="258" y="214" width="300" height="52" rx="13" fill="#1F2024"/>
+    <rect x="258.25" y="214.25" width="299.5" height="51.5" rx="12.75" stroke="#FFFFFF" stroke-opacity=".07" stroke-width=".5"/>
+    <rect x="272" y="226" width="150" height="6" rx="3" fill="#4C4D54"/>
+    <circle cx="278" cy="252" r="7" fill="#2B2C32"/>
+    <path d="M278 249v6M275 252h6" stroke="#9A9BA3" stroke-width="1.1" stroke-linecap="round"/>
+    <circle cx="542" cy="252" r="8" fill="#34353B"/>
+    <path d="M542 256v-7.5M538.5 251.8l3.5-3.4 3.5 3.4" stroke="#9A9BA3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- visible-drive edge glow -->
+    <rect x="26" y="18" width="588" height="264" rx="11" stroke="url(#pv-edge)" stroke-width="5" stroke-opacity=".18" filter="url(#pv-soft)"/>
+    <rect x="25" y="17" width="590" height="266" rx="11" stroke="url(#pv-edge)" stroke-width="1.2" stroke-opacity=".6"/>
+  </g>
+  <rect x="24.25" y="16.25" width="591.5" height="267.5" rx="11.75" stroke="#FFFFFF" stroke-opacity=".09" stroke-width=".5"/>
+
+  <!-- focus ring on the target -->
+  <rect x="31" y="61" width="142" height="28" rx="9.5" stroke="#2B74F5" stroke-opacity=".35" stroke-width="5" filter="url(#pv-soft)"/>
+  <rect x="31.25" y="61.25" width="141.5" height="27.5" rx="9.25" stroke="#2B74F5" stroke-width="1.5"/>
+
+  <!-- glide from the pointer's home under the pill -->
+  <path d="M318 88C292 96 214 98 172 86" stroke="url(#pv-glide)" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="0.1 5"/>
+
+  <!-- pill: one-line composer at the top centre -->
+  <g filter="url(#pv-pill-shadow)"><rect x="204" y="24" width="232" height="34" rx="17" fill="#2A2B31" fill-opacity=".96"/></g>
+  <rect x="204.25" y="24.25" width="231.5" height="33.5" rx="16.75" stroke="#FFFFFF" stroke-opacity=".09" stroke-width=".5"/>
+  <rect x="219" y="34" width="1.5" height="14" rx=".75" fill="#2B74F5"/>
+  <rect x="225" y="38" width="64" height="7" rx="3.5" fill="#6E6F78"/>
+  <path d="M362 37h12M362 41h12M362 45h12" stroke="#9A9BA3" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="371" cy="37" r="1.8" fill="#2A2B31" stroke="#9A9BA3" stroke-width="1.1"/>
+  <circle cx="365" cy="41" r="1.8" fill="#2A2B31" stroke="#9A9BA3" stroke-width="1.1"/>
+  <circle cx="369" cy="45" r="1.8" fill="#2A2B31" stroke="#9A9BA3" stroke-width="1.1"/>
+  <rect x="389" y="34.5" width="6" height="9" rx="3" stroke="#9A9BA3" stroke-width="1.2"/>
+  <path d="M386.5 41.5a5.5 5.5 0 0 0 11 0M392 47v2" stroke="#9A9BA3" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="418" cy="41" r="10" fill="#ECEDF1"/>
+  <rect x="414.25" y="37.25" width="7.5" height="7.5" rx="1.8" fill="#1B1C20"/>
+  <circle cx="207" cy="27" r="7.5" fill="#34353B"/>
+  <circle cx="207" cy="27" r="7.25" stroke="#FFFFFF" stroke-opacity=".1" stroke-width=".5"/>
+  <path d="M204.8 24.8l4.4 4.4M209.2 24.8l-4.4 4.4" stroke="#B9BAC2" stroke-width="1.1" stroke-linecap="round"/>
+
+  <!-- quiet progress chip -->
+  <rect x="284" y="64" width="72" height="16" rx="8" fill="#25262B"/>
+  <rect x="284.25" y="64.25" width="71.5" height="15.5" rx="7.75" stroke="#FFFFFF" stroke-opacity=".08" stroke-width=".5"/>
+  <rect x="293" y="69.5" width="24" height="5" rx="2.5" fill="#A0A1AA"/>
+  <circle cx="321.5" cy="72" r="1" fill="#7E7F88"/>
+  <rect x="326" y="69.5" width="21" height="5" rx="2.5" fill="#A0A1AA"/>
+
+  <!-- agent pointer on the target -->
+  <g transform="translate(150 73) scale(1.3)"><g filter="url(#pv-ptr-shadow)"><path d="M9.1 14.07Q14.82 13.49 17.62 18.81" stroke="url(#pv-ptr-trail)" stroke-width="2.4" stroke-linecap="round"/><path d="M-0.1 0.57L1.16 13.06Q1.34 14.76 2.57 13.59L4.46 11.81Q5.19 11.13 6.18 11.07L9.54 10.89Q11.24 10.8 10.02 9.61L0.51 0.28Q-0.2 -0.42 -0.1 0.57Z" fill="url(#pv-ptr-fill)" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke"/></g></g>
+
+  <!-- action tag: "Click · New session" -->
+  <g filter="url(#pv-tag-shadow)"><rect x="178" y="92" width="86" height="20" rx="10" fill="#2B2C32"/></g>
+  <rect x="178.25" y="92.25" width="85.5" height="19.5" rx="9.75" stroke="#FFFFFF" stroke-opacity=".08" stroke-width=".5"/>
+  <circle cx="189" cy="102" r="2.6" fill="#2B74F5"/>
+  <rect x="196" y="99" width="17" height="6" rx="3" fill="#E2E3E8" fill-opacity=".9"/>
+  <circle cx="217.5" cy="102" r="1.1" fill="#8E8F97"/>
+  <rect x="222" y="99" width="34" height="6" rx="3" fill="#E2E3E8" fill-opacity=".9"/>
+
+  <!-- light speech bubble with the answer -->
+  <g filter="url(#pv-tag-shadow)"><rect x="178" y="118" width="170" height="46" rx="17" fill="#F4F6FA"/></g>
+  <rect x="192" y="129" width="140" height="7" rx="3.5" fill="#2A2B31" fill-opacity=".85"/>
+  <rect x="192" y="143" width="98" height="7" rx="3.5" fill="#2A2B31" fill-opacity=".85"/>
+</svg>

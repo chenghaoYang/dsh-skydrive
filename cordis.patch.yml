@@ -1,0 +1,4 @@
+- insert:
+    - id: skydrive
+      name: 'dsh-skydrive'
+      config: {}

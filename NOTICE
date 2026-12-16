@@ -1,0 +1,13 @@
+DSH SkyDrive
+Copyright (c) 2026 DSH SkyDrive contributors
+
+An independent derivative of Freefall, https://github.com/walidboulanouar/freefall
+Copyright (c) 2026 Freefall contributors. Distributed under the MIT License.
+The license and upstream copyright notice are retained in LICENSE.
+
+SkyDrive started from version 0.5.1 of the native DSH plugin in a Freefall
+fork. It has its own release history, model integrations and artwork.
+
+This is a community plugin, unaffiliated with DeepSeek, OpenAI or Microsoft.
+DeepSeek Harness and its optional Computer Use plugin are separate products.
+The application screenshots show DeepSeek Harness running this plugin.
