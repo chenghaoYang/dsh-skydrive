@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <title>周末邀约</title>
+  <style>
+    * { box-sizing: border-box }
+    html { color-scheme: light }
+    body {
+      margin: 0;
+      background: #f7f6f1;
+      color: #183f37;
+      font: 16px/1.5 system-ui, "PingFang SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 860px; margin: auto; padding: 23px 32px 10px }
+    header, .heading, .name, .tag { display: flex; align-items: center; justify-content: space-between }
+    header { margin-bottom: 20px }
+    .tag { gap: 10px; font-size: 17px; font-weight: 700 }
+    small { font-size: 14px; color: #506c65 }
+    .tag svg { width: 29px; height: 29px }
+    h1, h2, h3, p { margin: 0 }
+    h1 { font-size: 32px; letter-spacing: -.7px }
+    h2 { font-size: 22px }
+    h3 { font-size: 18px }
+    .heading { margin-bottom: 14px; align-items: baseline }
+    .events { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px }
+    article { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 9px #17392d08 }
+    article svg { display: block; width: 100%; aspect-ratio: 2.14; object-fit: cover }
+    .info { padding: 12px 15px 16px }
+    .name { gap: 6px; margin-bottom: 6px }
+    .price { font-weight: 700; color: #ad4726; font-variant-numeric: tabular-nums }
+    .info p { font-size: 15px; color: #506760; margin-top: 1px }
+    section { padding: 20px 23px 22px; border: 1px solid #dbe2dc; background: #fff; border-radius: 18px; margin-top: 20px }
+    section .heading { margin-bottom: 15px; border-bottom: 1px solid #e5ebe6; padding-bottom: 13px }
+    .fields { display: grid; gap: 14px; grid-template-columns: 1.55fr 1fr }
+    label { display: block; font-size: 15px; font-weight: 600; color: #35564e }
+    .wide { grid-column: 1 / -1 }
+    input, textarea {
+      display: block; width: 100%; margin-top: 6px; padding: 9px 12px;
+      border-radius: 9px; border: 1px solid #c9d6d1; background: #fcfdfa;
+      font: 500 17px/1.45 system-ui, "PingFang SC", sans-serif; color: #153e34;
+      box-shadow: inset 0 2px 3px #23392c03;
+    }
+    textarea { resize: none; height: 79px }
+    input:focus, textarea:focus { outline: 3px solid #65b68735; border-color: #2e775b }
+    .note { display: flex; align-items: center; gap: 16px; white-space: nowrap }
+    .note input { margin: 0; background-color: #f7f7f3; border-color: #e2e6de; font-size: 16px; color: #4f665f }
+    .badge { color: #386C56; background: #e8f2e8; font-weight: 500; font-size: 13px; padding: 4px 11px; border-radius: 20px }
+    @media (max-width: 700px) {
+      main { padding: 16px }
+      .events { gap: 9px }
+      .info { padding: 10px }
+      .info p, small { font-size: 13px }
+      h3 { font-size: 16px }
+      .name { flex-wrap: wrap }
+      section { margin-top: 16px }
+    }
+    @media (max-width: 520px) {
+      .events { grid-template-columns: 1fr }
+      article { display: grid; align-items: center; grid-template-columns: 40% auto }
+      article svg { height: 100%; aspect-ratio: auto }
+      h1 { font-size: 23px }
+      .fields { grid-template-columns: 1fr }
+      header small { font-size: 12px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="tag">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="10" fill="#1f5848"/>
+          <circle cx="21" cy="10" r="4" fill="#fed478"/>
+          <path d="M4 22 12 10l6 9 4-4 6 7z" fill="#f1f4d8"/>
+        </svg>
+        周末邀约
+      </div>
+      <small>虚构活动 · 离线示例</small>
+    </header>
+    <div class="heading"><h1>这周去哪玩？</h1><small>以下均为单人价格</small></div>
+    <div class="events">
+      <article>
+        <svg viewBox="0 0 240 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path fill="#d5e8d8" d="M0 0h240v112H0z"/>
+          <circle cx="163" cy="37" r="21" fill="#fff1b6"/>
+          <path fill="#9cc4a1" d="M0 77 40 29l57 48 27-26 28 24 38-42 50 51v28H0z"/>
+          <path fill="#6f9e81" d="M0 97Q45 57 108 79t132-9v42H0z"/>
+          <path fill="#376f57" d="m34 23-19 40h9L9 87h50L43 63h10zM75 49 54 94h42zM224 21l-29 73h58z"/>
+          <path fill="#205646" d="m48 55-25 52h50zM196 41l-26 61h51zM0 91q48 1 93 10t147-14v25H0z"/>
+          <path fill="#eed19c" d="M141 77q-48 9-22 16t11 19H96q24-9 6-13-33-14 39-22"/>
+          <path d="m92 23 6 3 6-4m5 9 4 2 4-3" fill="none" stroke="#356450" stroke-width="1.6"/>
+        </svg>
+        <div class="info">
+          <div class="name"><h3>松林写生</h3><span class="price">¥48</span></div>
+          <p>周六 09:30</p><p>绿道北门</p>
+        </div>
+      </article>
+      <article>
+        <svg viewBox="0 0 240 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path fill="#edd0ac" d="M0 0h240v112H0z"/>
+          <path fill="#f7e6c7" d="M27 96V62a54 54 0 0 1 108 0v34z"/>
+          <path fill="#b55d43" d="M0 91h240v21H0z"/>
+          <ellipse cx="124" cy="96" rx="83" ry="6" fill="#8d472e"/>
+          <path d="M68 36h38l-3 16q44 24 9 43H62q-32-23 9-43z" fill="#c36648"/>
+          <ellipse cx="87" cy="36" rx="19" ry="4" fill="#87412f"/>
+          <path d="M53 70q34 13 68 0m-68 7q34 14 68 0" stroke="#f7d29a" stroke-width="3" fill="none"/>
+          <path d="M142 60h28q-2 10 9 20t-4 17h-37q-13-6-4-17t8-20z" fill="#385f59"/>
+          <path d="M155 62q-1-30 25-47m-25 42q-12-21-21-22" stroke="#395e48" stroke-width="2" fill="none"/>
+          <path fill="#54806a" d="M165 31q4-23 28-24-10 20-28 24m-7 13q15-20 33-11-15 13-33 11m-10 4q-20-2-23-18 22 3 23 18"/>
+          <path d="M191 74h29q-1 22-14 22t-15-22" fill="#f3d49f"/>
+        </svg>
+        <div class="info">
+          <div class="name"><h3>露台陶艺</h3><span class="price">¥68</span></div>
+          <p>周六 15:00</p><p>河岸工坊</p>
+        </div>
+      </article>
+      <article>
+        <svg viewBox="0 0 240 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path fill="#d3e1eb" d="M0 0h240v112H0z"/>
+          <path fill="#9eb9cc" d="M0 0h49v86H0zM192 0h48v86h-48z"/>
+          <path d="M0 84h240v28H0z" fill="#6885a0"/>
+          <path d="M23 68h58v10H23z" fill="#c97954"/>
+          <path d="M30 78h58v8H30z" fill="#e9cd8d"/>
+          <ellipse cx="130" cy="94" rx="57" ry="7" fill="#435e76"/>
+          <path d="M155 54q35-4 22 15-7 9-29 8" fill="none" stroke="#f9f1db" stroke-width="8"/>
+          <path d="M88 47h72q0 45-27 45h-18Q88 91 88 47" fill="#fff5da"/>
+          <ellipse cx="124" cy="47" rx="36" ry="7" fill="#fff5da"/>
+          <ellipse cx="124" cy="48" rx="31" ry="5" fill="#744934"/>
+          <path d="M114 34q-10-9 0-14t0-14m14 26q-8-6 0-13t0-11m13 26q-8-8 0-15" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+          <path d="M107 65q6-8 17 2 12-11 18-1-3 10-18 15-15-7-17-16" fill="#cc7657"/>
+        </svg>
+        <div class="info">
+          <div class="name"><h3>手冲咖啡</h3><span class="price">¥86</span></div>
+          <p>周六 14:00</p><p>花园书店</p>
+        </div>
+      </article>
+    </div>
+    <section>
+      <div class="heading"><h2>我的邀请</h2><span class="badge">仅本地草稿</span></div>
+      <div class="fields">
+        <label>活动名称<input type="text" autocomplete="off"></label>
+        <label>两人合计（元）<input type="text" autocomplete="off"></label>
+        <label class="wide">邀请短信<textarea rows="2" autocomplete="off"></textarea></label>
+        <label class="note wide">备注<input type="text" value="记得带相机" autocomplete="off"></label>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

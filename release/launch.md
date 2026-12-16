@@ -1,8 +1,8 @@
 # DSH SkyDrive · Launch kit
 
-[GitHub](https://github.com/chenghaoYang/dsh-skydrive) · [v0.1.0](https://github.com/chenghaoYang/dsh-skydrive/releases/tag/v0.1.0) · [Computer Use video](../assets/demos/computer-use.mp4) · [English cover](social.en.png) · [中文封面](social.zh-CN.png)
+[GitHub](https://github.com/chenghaoYang/dsh-skydrive) · [v0.1.0](https://github.com/chenghaoYang/dsh-skydrive/releases/tag/v0.1.0) · [Live computer control](../assets/demos/computer-use.mp4) · [English cover](social.en.png) · [中文封面](social.zh-CN.png)
 
-The covers pair an actual CaseDesk screenshot with an editorial caption. The [Desktop gallery](../docs/en/demo.md) includes the consent prompt, readbacks and two more recordings.
+Each cover shows the Chrome window at the end of the recorded run. The full [Desktop walkthrough](../docs/en/demo.md) includes the actual request, application approval and field readbacks.
 
 ## GitHub About
 
@@ -12,52 +12,52 @@ Control Mac apps by text or voice from DeepSeek Harness. Native DSH Computer Use
 
 ## 中文短帖
 
-「填好草稿，保留备注，先别发送。」
+周六下午，两个人，总预算 150 元。让大模型挑个活动，再帮我给朋友写一句邀请。
 
-我做了个 DeepSeek Harness 原生插件 **DSH SkyDrive**。17 秒视频里能看到两个窗口。左边是 DSH 的授权卡和操作记录，右边的 Mac 应用依次填好收件人、主题、正文。原备注还在，发送次数是 0。
+它排除了上午的写生和超出预算的咖啡课，选了 15 点的露台陶艺。两个人 136 元。活动、总价、邀请都填进了 Chrome，原备注没动。
 
-这次用本地脚本规划步骤，实际填写由 DSH 自动电脑操作完成。可以接自己的大模型、决策模型和语音识别服务。
+这是我做的 DSH 原生插件 **DSH SkyDrive**。视频是一次完整实录，包含授权和等待，全长 25.5 秒。示例页只有 HTML 和 CSS，三次写入都由 DSH 自动电脑操作完成。
 
-[MIT 开源，下载 ZIP 即可安装](https://github.com/chenghaoYang/dsh-skydrive)
+[实机演示](https://github.com/chenghaoYang/dsh-skydrive/blob/main/assets/demos/computer-use.mp4) · [MIT 开源项目](https://github.com/chenghaoYang/dsh-skydrive)
 
 ## V2EX / 掘金 / 知乎
 
-**我把电脑操作做进了 DSH，试着让它填好一封草稿，停在发送之前**
+**让大模型在 DSH 里操控 Chrome，25.5 秒帮我挑活动、算价格、写邀请**
 
-我常常希望助手帮忙把信息填好，又想在发送前自己过一遍。于是我从自己的 Freefall 分支里把 DSH 插件独立出来，做成了 **DSH SkyDrive**。
+我把自己 Freefall 分支里的 DSH 原生插件独立出来，做成了 **DSH SkyDrive**。这次录了一段从输入指令到检查草稿的完整演示。
 
-在 DeepSeek Harness 里按 Ctrl + 空格，输入要操作的应用、窗口和任务。第一次访问其他应用前，要先启用 DSH 的「自动电脑操作」，再在 SkyDrive 里打开跨应用开关。看到授权卡时，核对一下应用名。
+页面上有三场虚构活动。松林写生很便宜，但在上午。手冲咖啡是下午场，两个人要 172 元。最后是露台陶艺，下午 3 点，两人 136 元。
 
-为了让结果看得清楚，我写了一个只有两个窗口的 Mac 测试应用 CaseDesk。数据都是虚构的，「发送」按钮只计数。演示中，规划步骤由本地脚本给出，DSH 真的把三个字段写进了应用。操作记录里每一项都有回读，备注保留，发送计数停在 0。
+我只说了预算、时段和希望填好的内容。授权访问 Chrome 后，大模型读取窗口，选出符合条件的场次，现场写了一句给小雨的邀请。决策模型逐项判断，DSH 负责填写，SkyDrive 再把三个值读回来核对。备注里的「记得带相机」还在。
 
-换成日常任务，可以沿用 DSH 的模型，或分别配置规划、决策和语音识别。只想找一个按钮，试试「指出插件」，看清楚以后再说「点它」。需要停止时，连按两次 Esc。
+我把示例页也放进了仓库。它只有 HTML 和 CSS，换个预算就可以自己试。在 SkyDrive 的「选项 → 配置模型」里能分别指定规划、决策和语音识别服务。电脑操作需要启用 DSH 的对应插件和系统权限，连按两次 Esc 可以停止。
 
-[项目与源码](https://github.com/chenghaoYang/dsh-skydrive) · [演示与安装包](https://github.com/chenghaoYang/dsh-skydrive/releases/tag/v0.1.0)
+[源码和安装](https://github.com/chenghaoYang/dsh-skydrive) · [录制说明与复现步骤](https://github.com/chenghaoYang/dsh-skydrive/blob/main/docs/zh-CN/demo.md) · [下载完整视频](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-computer-use.mp4)
 
 ## X
 
-I built DSH SkyDrive to control Mac apps from DeepSeek Harness. A scripted planner drives the demo. DSH Computer Use fills three fields and checks each one. Original note intact, zero sends. MIT.
+I gave two models a Saturday afternoon and a ¥150 budget for two. DSH SkyDrive picked pottery, calculated ¥136, wrote an invitation in Chrome and checked each field. One continuous 25.5-second take on macOS.
 
 https://github.com/chenghaoYang/dsh-skydrive
 
 ## Reddit
 
-**I built a native DeepSeek Harness plugin that fills a Mac draft and leaves Send to me**
+**I built a native DeepSeek Harness plugin that controls Chrome and checks the results**
 
-I wanted to see which fields an assistant had actually changed before I took over. I made a small Mac app with two windows, a note to preserve and a Send button that only increments a counter.
+I asked SkyDrive to choose a Saturday afternoon activity for two on a ¥150 budget and write an invitation. It had to get the event times, locations and prices from the window.
 
-The clip shows the DSH permission prompt alongside that app. A local script supplied the plan. DSH Computer Use wrote the three fields, and SkyDrive checked the result of each write. The send count stayed at zero.
+The planner ruled out a morning event and a ¥172 option. It picked the 3 PM pottery class, worked out the ¥136 total and drafted a message. A separate model reviewed the edits. DSH Computer Use filled out the fields and SkyDrive checked the values. The original note stayed intact.
 
-SkyDrive grew out of my Freefall fork. You can use DSH's planner or your own, choose a separate decision model and add speech recognition. There are also two recordings of local pointing and clicking in DSH.
+The clip shows both windows in sync, including the wait for permission. The page is plain HTML and CSS. You can change the budget or the time and try it with your own models.
 
-[Code and demos](https://github.com/chenghaoYang/dsh-skydrive) · [Install ZIP](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-v0.1.0.zip)
+[Code and recording](https://github.com/chenghaoYang/dsh-skydrive) · [Install ZIP](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-v0.1.0.zip)
 
 ## Hacker News
 
 **Show HN – DSH SkyDrive, control Mac apps from DeepSeek Harness**
 
-DSH SkyDrive is a native DSH plugin I split out of my Freefall fork. It routes desktop actions through DSH Computer Use and checks accessible field values after edits. Inside DSH, an exact label can be matched locally. Ambiguous matches can be numbered for the user to choose.
+DSH SkyDrive grew out of my Freefall fork. The planner can use DSH or a compatible endpoint. A separate decision model can review actions and completion. The plugin performs edits through DSH Computer Use, then checks accessible field values.
 
-The repository includes a small native app for checking draft edits. The demo uses a scripted local planner so you can see what the computer-control layer does independently of inference quality. Planning, decisions and speech recognition have separate provider settings.
+The demo shows a language model operating Google Chrome on macOS. Three planning turns, four decision calls and three verified field writes. The static example page is included so you can try a different set of constraints.
 
-[Source and demos](https://github.com/chenghaoYang/dsh-skydrive)
+[Source](https://github.com/chenghaoYang/dsh-skydrive) · [Recording notes](https://github.com/chenghaoYang/dsh-skydrive/blob/main/docs/en/demo.md)

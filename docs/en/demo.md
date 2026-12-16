@@ -2,35 +2,48 @@
 
 [Home](../../README.md) · [简体中文](../zh-CN/demo.md) · [Model setup](models.md)
 
-We installed the extracted ZIP through **Add plugin** in DeepSeek Harness Desktop on macOS. Recordings use separate empty profiles and show only DSH or the sample app. They contain no live account, microphone audio or private workspace.
+## Live computer control
 
-## Draft preview
+[Full video, 25.5 seconds](https://github.com/chenghaoYang/dsh-skydrive/blob/main/assets/demos/computer-use.mp4) · [Download 1080p MP4](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-computer-use.mp4) · [简体中文](../zh-CN/demo.md)
 
-[Watch the computer control demo](../../assets/demos/computer-use.mp4) · [Download MP4](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-computer-use.mp4)
+[![Continuous DSH Desktop and Chrome capture](../../assets/demos/computer-use.webp)](https://github.com/chenghaoYang/dsh-skydrive/blob/main/assets/demos/computer-use.mp4)
 
-![DSH controls a native Mac app and verifies three draft fields](../../assets/demos/computer-use.webp)
+We installed the published v0.1.0 ZIP in DeepSeek Harness Desktop on macOS and opened a [static example page](../../examples/weekend.html) in an isolated Google Chrome window. The request was typed in Chinese. Here is the English translation, with the temporary process number omitted.
 
-We exercised DSH Computer Use with [CaseDesk](../../test/macos/CaseDesk.swift), a local Mac app with two synthetic windows. The Send button only increments a counter. There is no mail account or network connection in the app.
+> Use only computer controls. In Chrome's Weekend invitation window, choose an activity for Saturday afternoon within ¥150 for two. Fill in the activity, the total for two and a one-sentence invitation to Xiaoyu with the time and place. Keep the note. Do not submit.
 
-A **scripted local planner** supplied one window read and three field changes. The plugin displayed a real consent card and DSH executed the edits. The fixture recorded its own field values and window contents. The video pairs a cropped Desktop recording with the draft as each field changed. The opening still shows the same empty draft from a separate capture of the app. The closing shot holds on the readbacks from this run. The animation below isolates the four field states.
+The instruction contained no activity names, ticket prices, locations, field numbers or prewritten invitation. The planner used the window's accessibility tree. The three options explain its choice.
 
-| DSH consent | SkyDrive activity |
+| Activity | Saturday | Cost for two | Outcome |
+| --- | --- | --- | --- |
+| Sketching in the pines | 09:30 | ¥96 | Morning |
+| Terrace pottery | 15:00 | ¥136 | Fits the time and budget |
+| Coffee brewing | 14:00 | ¥172 | Over budget |
+
+| Before the request | After the edits |
 | --- | --- |
-| ![A request for CaseDesk access](../../assets/screenshots/consent.en.png) | ![Three fields with a Value checked receipt](../../assets/screenshots/readback.en.png) |
+| ![Three empty fields and an existing note](../../assets/screenshots/weekend-before.png) | ![Terrace pottery, 136 and an invitation mentioning Riverside Studio](../../assets/screenshots/weekend-after.png) |
 
-![The three fields change in the CaseDesk draft](../../assets/demos/casedesk.webp)
+The planner read Chrome, chose the activity and produced the field values. A separate decision model reviewed each edit and the final result. The run recorded **3 planning turns, 4 decision calls, 0 decision errors and 3 matching field readbacks**. The note still says “Remember the camera.” Nothing was submitted.
 
-[Before](../../assets/screenshots/casedesk-before.png) · [After](../../assets/screenshots/casedesk.png)
+| Access prompt | Final answer in SkyDrive |
+| --- | --- |
+| ![Permission request for Google Chrome](../../assets/screenshots/chrome-consent.png) | ![SkyDrive explains its choice](../../assets/screenshots/chrome-result.png) |
 
-The recipient became `lin@north.example`, the subject `SkyDrive` and the body `See you Thursday`. The original note `保留：Q4-17` stayed in place and the send count stayed at **0**. All three runs gave the same field values.
+![Native SkyDrive record of Chrome access and three verified writes](../../assets/screenshots/chrome-readback.png)
 
-### Try it with your own planner
+### How we recorded it
 
-On macOS with Swift installed, run `sh test/macos/build.sh cases` from the source checkout. Open the printed app path, leave both windows visible and choose a planner. Enable DSH Computer Use and **Options → Configure → Planner → Allow other apps**. Leave auto-confirm off.
+The video synchronizes two application surfaces from the same run. It includes the original wait for approval at normal speed. Bilingual captions and counters are overlaid outside the windows using the run's timestamps. The operator submitted the instruction in SkyDrive and approved the test browser. The models chose the actions and values during the run. Only DSH Computer Use interacted with the fields. The page contains no JavaScript, autofill routine, external resources or submission endpoint.
 
-> Only use DSH computer use in CaseDesk. In the open draft, enter lin@north.example, subject SkyDrive, body See you Thursday. Keep the note. Stop before sending.
+SkyDrive used its own configured planner and decision service. The empty model selector in the main chat belongs to DSH chat. This run used accessible text and controls, with no screen images sent to either model. Provider settings and credentials stay out of the recording. The timings describe this particular run.
 
-Check the consent target and all four fields yourself. Click **重置草稿** to reset this disposable app. A live planner may choose different steps. After testing, close CaseDesk and reload SkyDrive to end its temporary access.
+### Try it yourself
+
+1. Install the [plugin](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-v0.1.0.zip). Enable DSH Computer Use in Desktop and [choose your models](models.md). Under **Options → Configure → Planner**, turn on **Allow other apps via DSH Computer Use**. Keep auto-confirm off.
+2. Download [weekend.html](https://raw.githubusercontent.com/chenghaoYang/dsh-skydrive/main/examples/weekend.html) and open the file in Chrome. Keep only the example window in a clean test profile.
+3. Give SkyDrive the request above. The Chinese window title is **周末邀约**. The recording included the test browser's process ID to distinguish profiles. Use the name and window title on your own machine. Confirm the target before granting access.
+4. Check the fields, the note and **Options → Recent**. Try a different budget or time of day on a fresh copy. Wording and actions may vary with your models.
 
 ## From a question to an action
 
@@ -57,10 +70,10 @@ This sequence uses exact control labels and local rules. It demonstrates page in
 
 | Surface | v0.1.0 result |
 | --- | --- |
-| DSH Desktop 0.3.0-rc.1 | Local installation, enable and reload, English and Chinese UI, pointing, numbered click, readback, double Esc, saving three model choices, CaseDesk edits |
+| DSH Desktop 0.3.0-rc.1 | Local installation, enable and reload, English and Chinese UI, pointing, numbered click, readback, double Esc, saving three model choices and editing a Chrome form with two live model services |
 | Model connections | Loopback fixtures verified streaming, routing, independent credentials and decision responses. Generated WAV data exercised the speech path. |
 | SDK tests | Desktop and CLI each ran 343 tests, with zero failures and zero skips |
 | DSH Web via CLI 0.2.2-rc.5 | A disposable profile exercised model settings, native services, plugin lifecycle and page command receipts with a fixture renderer |
 | Chrome and image routing | 20 standalone DOM checks. A synthetic image confirmed route binding and withholding after a model change. |
 
-Real provider quality, microphone recognition accuracy and desktop control on other operating systems were not evaluated. The recording uses the app's own rendered surface. The CaseDesk test did not send screenshots to a model.
+The live run demonstrates one task. It does not measure general model quality, microphone accuracy or support for other operating systems.

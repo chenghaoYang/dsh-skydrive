@@ -7,15 +7,15 @@
   English · <a href="README.zh-CN.md">简体中文</a> · <a href="#install">Install</a> · <a href="docs/en/models.md">Model setup</a> · <a href="docs/en/demo.md">Demos</a>
 </p>
 
-**“Fill in the draft. Keep my note. Stop before sending.”**
+**“Find something for Saturday afternoon. We have ¥150 for two. Write Xiaoyu an invitation.”**
 
-SkyDrive is a native DSH plugin. It uses **DSH Computer Use** to work in other apps. Approve access, watch the fields change and check the result before taking over.
+SkyDrive is a native DSH plugin. A language model reads the options in Chrome, works out the price for two and drafts the message. A separate decision model reviews the edits. **DSH Computer Use** fills the fields and SkyDrive checks the result.
 
-[**Download v0.1.0**](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-v0.1.0.zip) · [**Watch the 17-second demo**](https://github.com/chenghaoYang/dsh-skydrive/blob/v0.1.0/assets/demos/computer-use.mp4) · [Release notes](https://github.com/chenghaoYang/dsh-skydrive/releases/tag/v0.1.0)
+[**Download v0.1.0**](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-v0.1.0.zip) · [**Watch the full take**](https://github.com/chenghaoYang/dsh-skydrive/blob/main/assets/demos/computer-use.mp4) · [Download 1080p MP4](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-computer-use.mp4) · [简体中文](README.zh-CN.md)
 
-![DSH Computer Use writes three fields in a Mac app. SkyDrive reads them back and the send count stays at zero.](assets/demos/computer-use.webp)
+[![SkyDrive reads a Chrome window, picks Saturday pottery, calculates ¥136 for two and checks the invitation draft.](assets/demos/computer-use.webp)](https://github.com/chenghaoYang/dsh-skydrive/blob/main/assets/demos/computer-use.mp4)
 
-*Recorded on macOS with a scripted local planner and real DSH Computer Use. CaseDesk is a sample app with fictional data. [See the recording notes and try the task](docs/en/demo.md#draft-preview).*
+**25.5 seconds, one continuous take at normal speed.** The two models made three planning turns and four decision calls. All three fields matched on readback. The [offline page](examples/weekend.html) contains only HTML and CSS. [Watch with the prompt and results](docs/en/demo.md#live-computer-control).
 
 ## Install
 

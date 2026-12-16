@@ -7,15 +7,15 @@
   <a href="README.md">English</a> · 简体中文 · <a href="#安装">安装</a> · <a href="docs/zh-CN/models.md">配置模型</a> · <a href="docs/zh-CN/demo.md">实机演示</a>
 </p>
 
-**「帮我填好草稿，保留备注，先别发送。」**
+**「周六下午，两个人一共 150 元。选个活动，帮我给小雨写一句邀请，先别提交。」**
 
-SkyDrive 是 DSH 原生插件。你在 DSH 里下指令，核对应用名并授权后，它通过 **DSH 自动电脑操作**填写其他应用里的表单。填完可以逐项查看回读结果，再自己接手。
+SkyDrive 是 DSH 原生插件。大模型读取 Chrome 里的活动清单，核对时间和价格，写出邀请短信。独立的决策模型判断每次填写是否合适，**DSH 自动电脑操作**负责把内容填进窗口，SkyDrive 随后逐项回读。
 
-[**下载安装包 v0.1.0**](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-v0.1.0.zip) · [**看 17 秒实机演示**](https://github.com/chenghaoYang/dsh-skydrive/blob/v0.1.0/assets/demos/computer-use.mp4) · [版本说明](https://github.com/chenghaoYang/dsh-skydrive/releases/tag/v0.1.0)
+[**下载安装包 v0.1.0**](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-v0.1.0.zip) · [**看完整实机录屏**](https://github.com/chenghaoYang/dsh-skydrive/blob/main/assets/demos/computer-use.mp4) · [下载 1080p MP4](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-computer-use.mp4) · [English](README.md)
 
-![DSH 在原生 Mac 应用里依次填写收件人、主题和正文，核对三项结果，保留原备注，发送次数为零。](assets/demos/computer-use.webp)
+[![SkyDrive 读取 Chrome 的活动清单，选中周六的露台陶艺，算出两人 136 元，填写邀请并逐项核对。](assets/demos/computer-use.webp)](https://github.com/chenghaoYang/dsh-skydrive/blob/main/assets/demos/computer-use.mp4)
 
-*实录自 macOS。本地脚本提供规划步骤，DSH Computer Use 实际操作 CaseDesk。测试应用里只有虚构数据。[查看录制说明和复现步骤](docs/zh-CN/demo.md#草稿预览)。*
+**25.5 秒，原速连续录制。** 实际运行经过 3 轮规划、4 次决策调用。三个字段均回读一致，备注保留。演示使用的[离线页面](examples/weekend.html)只有 HTML 和 CSS。[查看完整指令、回执与复现步骤](docs/zh-CN/demo.md#真实模型操控电脑)。
 
 ## 安装
 
