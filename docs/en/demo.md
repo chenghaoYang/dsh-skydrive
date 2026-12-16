@@ -4,9 +4,9 @@
 
 ## Live computer control
 
-[Full video, 25.5 seconds](https://github.com/chenghaoYang/dsh-skydrive/blob/main/assets/demos/computer-use.mp4) · [Download 1080p MP4](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-computer-use.mp4) · [简体中文](../zh-CN/demo.md)
+[Watch the full 25.5-second take](https://raw.githubusercontent.com/chenghaoYang/dsh-skydrive/main/assets/demos/computer-use.webp) · [Download 1080p MP4](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-computer-use.mp4) · [简体中文](../zh-CN/demo.md)
 
-[![Continuous DSH Desktop and Chrome capture](../../assets/demos/computer-use.webp)](https://github.com/chenghaoYang/dsh-skydrive/blob/main/assets/demos/computer-use.mp4)
+[![Continuous DSH Desktop and Chrome capture](../../assets/demos/computer-use.webp)](https://raw.githubusercontent.com/chenghaoYang/dsh-skydrive/main/assets/demos/computer-use.webp)
 
 We installed the published v0.1.0 ZIP in DeepSeek Harness Desktop on macOS and opened a [static example page](../../examples/weekend.html) in an isolated Google Chrome window. The request was typed in Chinese. Here is the English translation, with the temporary process number omitted.
 

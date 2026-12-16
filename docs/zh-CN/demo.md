@@ -4,9 +4,9 @@
 
 ## 真实模型操控电脑
 
-[观看 25.5 秒完整视频](https://github.com/chenghaoYang/dsh-skydrive/blob/main/assets/demos/computer-use.mp4) · [下载 1080p MP4](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-computer-use.mp4) · [English](../en/demo.md)
+[观看 25.5 秒原速实录](https://raw.githubusercontent.com/chenghaoYang/dsh-skydrive/main/assets/demos/computer-use.webp) · [下载 1080p MP4](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-computer-use.mp4) · [English](../en/demo.md)
 
-[![DSH Desktop 与 Chrome 同步原速录屏](../../assets/demos/computer-use.webp)](https://github.com/chenghaoYang/dsh-skydrive/blob/main/assets/demos/computer-use.mp4)
+[![DSH Desktop 与 Chrome 同步原速录屏](../../assets/demos/computer-use.webp)](https://raw.githubusercontent.com/chenghaoYang/dsh-skydrive/main/assets/demos/computer-use.webp)
 
 在 macOS 上的 DeepSeek Harness Desktop 中安装公开发布的 v0.1.0 插件包，另用独立 Chrome 窗口打开[周末邀约](../../examples/weekend.html)。录制时用进程号指定测试浏览器。下面省略了这个临时编号。
 

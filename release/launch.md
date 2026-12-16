@@ -18,7 +18,7 @@ Control Mac apps by text or voice from DeepSeek Harness. Native DSH Computer Use
 
 这是我做的 DSH 原生插件 **DSH SkyDrive**。视频是一次完整实录，包含授权和等待，全长 25.5 秒。示例页只有 HTML 和 CSS，三次写入都由 DSH 自动电脑操作完成。
 
-[实机演示](https://github.com/chenghaoYang/dsh-skydrive/blob/main/assets/demos/computer-use.mp4) · [MIT 开源项目](https://github.com/chenghaoYang/dsh-skydrive)
+[实机演示](https://raw.githubusercontent.com/chenghaoYang/dsh-skydrive/main/assets/demos/computer-use.webp) · [MIT 开源项目](https://github.com/chenghaoYang/dsh-skydrive)
 
 ## V2EX / 掘金 / 知乎
 

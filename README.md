@@ -11,9 +11,9 @@
 
 SkyDrive is a native DSH plugin. A language model reads the options in Chrome, works out the price for two and drafts the message. A separate decision model reviews the edits. **DSH Computer Use** fills the fields and SkyDrive checks the result.
 
-[**Download v0.1.0**](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-v0.1.0.zip) · [**Watch the full take**](https://github.com/chenghaoYang/dsh-skydrive/blob/main/assets/demos/computer-use.mp4) · [Download 1080p MP4](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-computer-use.mp4) · [简体中文](README.zh-CN.md)
+[**Download v0.1.0**](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-v0.1.0.zip) · [**Watch the full take**](https://raw.githubusercontent.com/chenghaoYang/dsh-skydrive/main/assets/demos/computer-use.webp) · [Download 1080p MP4](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-computer-use.mp4) · [简体中文](README.zh-CN.md)
 
-[![SkyDrive reads a Chrome window, picks Saturday pottery, calculates ¥136 for two and checks the invitation draft.](assets/demos/computer-use.webp)](https://github.com/chenghaoYang/dsh-skydrive/blob/main/assets/demos/computer-use.mp4)
+[![SkyDrive reads a Chrome window, picks Saturday pottery, calculates ¥136 for two and checks the invitation draft.](assets/demos/computer-use.webp)](https://raw.githubusercontent.com/chenghaoYang/dsh-skydrive/main/assets/demos/computer-use.webp)
 
 **25.5 seconds, one continuous take at normal speed.** The two models made three planning turns and four decision calls. All three fields matched on readback. The [offline page](examples/weekend.html) contains only HTML and CSS. [Watch with the prompt and results](docs/en/demo.md#live-computer-control).
 

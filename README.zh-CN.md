@@ -11,9 +11,9 @@
 
 SkyDrive 是 DSH 原生插件。大模型读取 Chrome 里的活动清单，核对时间和价格，写出邀请短信。独立的决策模型判断每次填写是否合适，**DSH 自动电脑操作**负责把内容填进窗口，SkyDrive 随后逐项回读。
 
-[**下载安装包 v0.1.0**](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-v0.1.0.zip) · [**看完整实机录屏**](https://github.com/chenghaoYang/dsh-skydrive/blob/main/assets/demos/computer-use.mp4) · [下载 1080p MP4](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-computer-use.mp4) · [English](README.md)
+[**下载安装包 v0.1.0**](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-v0.1.0.zip) · [**观看完整实录**](https://raw.githubusercontent.com/chenghaoYang/dsh-skydrive/main/assets/demos/computer-use.webp) · [下载 1080p MP4](https://github.com/chenghaoYang/dsh-skydrive/releases/download/v0.1.0/dsh-skydrive-computer-use.mp4) · [English](README.md)
 
-[![SkyDrive 读取 Chrome 的活动清单，选中周六的露台陶艺，算出两人 136 元，填写邀请并逐项核对。](assets/demos/computer-use.webp)](https://github.com/chenghaoYang/dsh-skydrive/blob/main/assets/demos/computer-use.mp4)
+[![SkyDrive 读取 Chrome 的活动清单，选中周六的露台陶艺，算出两人 136 元，填写邀请并逐项核对。](assets/demos/computer-use.webp)](https://raw.githubusercontent.com/chenghaoYang/dsh-skydrive/main/assets/demos/computer-use.webp)
 
 **25.5 秒，原速连续录制。** 实际运行经过 3 轮规划、4 次决策调用。三个字段均回读一致，备注保留。演示使用的[离线页面](examples/weekend.html)只有 HTML 和 CSS。[查看完整指令、回执与复现步骤](docs/zh-CN/demo.md#真实模型操控电脑)。
 
